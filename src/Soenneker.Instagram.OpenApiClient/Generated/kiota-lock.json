@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "C89F25F6A89AFF2D9DD7068BD136627D16B78311304B5C2DDEBAADE61A807F3824C6C6FC4EDD2800394CA520FF9DAE533EE0757E7980AB27544BCB4DA4E74F2E",
-  "descriptionLocation": "../../../temp_4b41aa309c6344eebfb40d9c09dec416/openapi.fixed.json",
+  "descriptionHash": "C08D2B26C974CB668980107CBB62D77FE2E4A32B3463552AAD29A8EAF746B698870C1E0BDB591F1515030476F350BB434D472A95F5C1FE15901CAF9ADE9509C5",
+  "descriptionLocation": "../../../temp_cfed3505b7ae4a759c5980ab605ef6ce/openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "InstagramOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Instagram.OpenApiClient",

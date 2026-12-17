@@ -46420,7 +46420,7 @@
   ],
   "x-meta-source": {
     "repository": "https://github.com/facebook/facebook-business-sdk-codegen",
-    "revision": "ac75a2379f5a7aabe09e4679c0e32d9214618023",
+    "revision": "480aef3753dd113e72274b068b2b3cb396b37dcd",
     "profile": "Instagram",
     "sourceOperationCount": 1552,
     "includedOperationCount": 175,
