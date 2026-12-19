@@ -21,6 +21,8 @@ namespace Soenneker.Instagram.OpenApiClient.Models
             else if (parseNode.GetChildNode("creation_timestamp") is { } nullNodeCreationTimestamp && nullNodeCreationTimestamp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreationTimestamp = null;
             if (parseNode.GetChildNode("custom_audience_ids") is null) { _explicitNullValueCustomAudienceIds = default!; _explicitNullProperties?.Remove("custom_audience_ids"); }
             else if (parseNode.GetChildNode("custom_audience_ids") is { } nullNodeCustomAudienceIds && nullNodeCustomAudienceIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomAudienceIds = null;
+            if (parseNode.GetChildNode("is_previously_messaged") is null) { _explicitNullValueIsPreviouslyMessaged = default!; _explicitNullProperties?.Remove("is_previously_messaged"); }
+            else if (parseNode.GetChildNode("is_previously_messaged") is { } nullNodeIsPreviouslyMessaged && nullNodeIsPreviouslyMessaged.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsPreviouslyMessaged = null;
             if (parseNode.GetChildNode("next_eligible_time") is null) { _explicitNullValueNextEligibleTime = default!; _explicitNullProperties?.Remove("next_eligible_time"); }
             else if (parseNode.GetChildNode("next_eligible_time") is { } nullNodeNextEligibleTime && nullNodeNextEligibleTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NextEligibleTime = null;
             if (parseNode.GetChildNode("next_eligible_time_for_paid_messaging") is null) { _explicitNullValueNextEligibleTimeForPaidMessaging = default!; _explicitNullProperties?.Remove("next_eligible_time_for_paid_messaging"); }
@@ -58,6 +60,9 @@ namespace Soenneker.Instagram.OpenApiClient.Models
         public List<string> CustomAudienceIds { get => _explicitNullValueCustomAudienceIds; set { _explicitNullValueCustomAudienceIds = value; AdditionalData?.Remove("custom_audience_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_audience_ids"); else _explicitNullProperties?.Remove("custom_audience_ids"); } }
         private List<string> _explicitNullValueCustomAudienceIds = default!;
 #endif
+        /// <summary>The is_previously_messaged property</summary>
+        public bool? IsPreviouslyMessaged { get => _explicitNullValueIsPreviouslyMessaged; set { _explicitNullValueIsPreviouslyMessaged = value; AdditionalData?.Remove("is_previously_messaged"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_previously_messaged"); else _explicitNullProperties?.Remove("is_previously_messaged"); } }
+        private bool? _explicitNullValueIsPreviouslyMessaged = default!;
         /// <summary>The next_eligible_time property</summary>
         public long? NextEligibleTime { get => _explicitNullValueNextEligibleTime; set { _explicitNullValueNextEligibleTime = value; AdditionalData?.Remove("next_eligible_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next_eligible_time"); else _explicitNullProperties?.Remove("next_eligible_time"); } }
         private long? _explicitNullValueNextEligibleTime = default!;
@@ -160,10 +165,11 @@ namespace Soenneker.Instagram.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "creation_timestamp", n => { CreationTimestamp = n.GetLongValue(); } },
                 { "custom_audience_ids", n => { CustomAudienceIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "is_previously_messaged", n => { IsPreviouslyMessaged = n.GetBoolValue(); } },
                 { "next_eligible_time", n => { NextEligibleTime = n.GetLongValue(); } },
                 { "next_eligible_time_for_paid_messaging", n => { NextEligibleTimeForPaidMessaging = n.GetLongValue(); } },
                 { "notification_messages_frequency", n => { NotificationMessagesFrequency = n.GetStringValue(); } },
@@ -185,6 +191,7 @@ namespace Soenneker.Instagram.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("creation_timestamp", CreationTimestamp);
             writer.WriteCollectionOfPrimitiveValues<string>("custom_audience_ids", CustomAudienceIds);
+            writer.WriteBoolValue("is_previously_messaged", IsPreviouslyMessaged);
             writer.WriteLongValue("next_eligible_time", NextEligibleTime);
             writer.WriteLongValue("next_eligible_time_for_paid_messaging", NextEligibleTimeForPaidMessaging);
             writer.WriteStringValue("notification_messages_frequency", NotificationMessagesFrequency);

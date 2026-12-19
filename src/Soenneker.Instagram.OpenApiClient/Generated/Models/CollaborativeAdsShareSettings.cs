@@ -17,6 +17,8 @@ namespace Soenneker.Instagram.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("additional_utm_params") is null) { _explicitNullValueAdditionalUtmParams = default!; _explicitNullProperties?.Remove("additional_utm_params"); }
+            else if (parseNode.GetChildNode("additional_utm_params") is { } nullNodeAdditionalUtmParams && nullNodeAdditionalUtmParams.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdditionalUtmParams = null;
             if (parseNode.GetChildNode("agency_business") is null) { _explicitNullValueAgencyBusiness = default!; _explicitNullProperties?.Remove("agency_business"); }
             else if (parseNode.GetChildNode("agency_business") is { } nullNodeAgencyBusiness && nullNodeAgencyBusiness.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgencyBusiness = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
@@ -33,6 +35,16 @@ namespace Soenneker.Instagram.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The additional_utm_params property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Instagram.OpenApiClient.Models.CollaborativeAdsShareSettingsAdditionalUtmParamsItemProperty>? AdditionalUtmParams { get => _explicitNullValueAdditionalUtmParams; set { _explicitNullValueAdditionalUtmParams = value; AdditionalData?.Remove("additional_utm_params"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additional_utm_params"); else _explicitNullProperties?.Remove("additional_utm_params"); } }
+        private List<global::Soenneker.Instagram.OpenApiClient.Models.CollaborativeAdsShareSettingsAdditionalUtmParamsItemProperty>? _explicitNullValueAdditionalUtmParams = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Instagram.OpenApiClient.Models.CollaborativeAdsShareSettingsAdditionalUtmParamsItemProperty> AdditionalUtmParams { get => _explicitNullValueAdditionalUtmParams; set { _explicitNullValueAdditionalUtmParams = value; AdditionalData?.Remove("additional_utm_params"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additional_utm_params"); else _explicitNullProperties?.Remove("additional_utm_params"); } }
+        private List<global::Soenneker.Instagram.OpenApiClient.Models.CollaborativeAdsShareSettingsAdditionalUtmParamsItemProperty> _explicitNullValueAdditionalUtmParams = default!;
+#endif
         /// <summary>The agency_business property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,8 +128,9 @@ namespace Soenneker.Instagram.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "additional_utm_params", n => { AdditionalUtmParams = n.GetCollectionOfObjectValues<global::Soenneker.Instagram.OpenApiClient.Models.CollaborativeAdsShareSettingsAdditionalUtmParamsItemProperty>(global::Soenneker.Instagram.OpenApiClient.Models.CollaborativeAdsShareSettingsAdditionalUtmParamsItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "agency_business", n => { AgencyBusiness = n.GetObjectValue<global::Soenneker.Instagram.OpenApiClient.Models.Business>(global::Soenneker.Instagram.OpenApiClient.Models.Business.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "product_catalog_proxy_id", n => { ProductCatalogProxyId = n.GetStringValue(); } },
@@ -133,6 +146,7 @@ namespace Soenneker.Instagram.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Instagram.OpenApiClient.Models.CollaborativeAdsShareSettingsAdditionalUtmParamsItemProperty>("additional_utm_params", AdditionalUtmParams);
             writer.WriteObjectValue<global::Soenneker.Instagram.OpenApiClient.Models.Business>("agency_business", AgencyBusiness);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("product_catalog_proxy_id", ProductCatalogProxyId);

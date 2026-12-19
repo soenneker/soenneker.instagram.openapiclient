@@ -37,6 +37,8 @@ namespace Soenneker.Instagram.OpenApiClient.Models
             else if (parseNode.GetChildNode("dataset_split_id") is { } nullNodeDatasetSplitId && nullNodeDatasetSplitId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DatasetSplitId = null;
             if (parseNode.GetChildNode("dataset_split_ids") is null) { _explicitNullValueDatasetSplitIds = default!; _explicitNullProperties?.Remove("dataset_split_ids"); }
             else if (parseNode.GetChildNode("dataset_split_ids") is { } nullNodeDatasetSplitIds && nullNodeDatasetSplitIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DatasetSplitIds = null;
+            if (parseNode.GetChildNode("dataset_split_specs") is null) { _explicitNullValueDatasetSplitSpecs = default!; _explicitNullProperties?.Remove("dataset_split_specs"); }
+            else if (parseNode.GetChildNode("dataset_split_specs") is { } nullNodeDatasetSplitSpecs && nullNodeDatasetSplitSpecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DatasetSplitSpecs = null;
             if (parseNode.GetChildNode("event_id") is null) { _explicitNullValueEventId = default!; _explicitNullProperties?.Remove("event_id"); }
             else if (parseNode.GetChildNode("event_id") is { } nullNodeEventId && nullNodeEventId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventId = null;
             if (parseNode.GetChildNode("full_funnel_objective") is null) { _explicitNullValueFullFunnelObjective = default!; _explicitNullProperties?.Remove("full_funnel_objective"); }
@@ -219,6 +221,16 @@ namespace Soenneker.Instagram.OpenApiClient.Models
 #else
         public List<string> DatasetSplitIds { get => _explicitNullValueDatasetSplitIds; set { _explicitNullValueDatasetSplitIds = value; AdditionalData?.Remove("dataset_split_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dataset_split_ids"); else _explicitNullProperties?.Remove("dataset_split_ids"); } }
         private List<string> _explicitNullValueDatasetSplitIds = default!;
+#endif
+        /// <summary>The dataset_split_specs property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectDatasetSplitSpecsItemProperty>? DatasetSplitSpecs { get => _explicitNullValueDatasetSplitSpecs; set { _explicitNullValueDatasetSplitSpecs = value; AdditionalData?.Remove("dataset_split_specs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dataset_split_specs"); else _explicitNullProperties?.Remove("dataset_split_specs"); } }
+        private List<global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectDatasetSplitSpecsItemProperty>? _explicitNullValueDatasetSplitSpecs = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectDatasetSplitSpecsItemProperty> DatasetSplitSpecs { get => _explicitNullValueDatasetSplitSpecs; set { _explicitNullValueDatasetSplitSpecs = value; AdditionalData?.Remove("dataset_split_specs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dataset_split_specs"); else _explicitNullProperties?.Remove("dataset_split_specs"); } }
+        private List<global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectDatasetSplitSpecsItemProperty> _explicitNullValueDatasetSplitSpecs = default!;
 #endif
         /// <summary>The event_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -638,7 +650,7 @@ namespace Soenneker.Instagram.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(53)
+            return new Dictionary<string, Action<IParseNode>>(54)
             {
                 { "ads_signal_source_type", n => { AdsSignalSourceType = n.GetStringValue(); } },
                 { "application_id", n => { ApplicationId = n.GetStringValue(); } },
@@ -650,6 +662,7 @@ namespace Soenneker.Instagram.OpenApiClient.Models
                 { "custom_event_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectCustomEventType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCustomEventType = default; _explicitNullProperties?.Remove("custom_event_type"); AdditionalData["custom_event_type"] = unknown; } else { CustomEventType = parsed; AdditionalData.Remove("custom_event_type"); } } },
                 { "dataset_split_id", n => { DatasetSplitId = n.GetStringValue(); } },
                 { "dataset_split_ids", n => { DatasetSplitIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "dataset_split_specs", n => { DatasetSplitSpecs = n.GetCollectionOfObjectValues<global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectDatasetSplitSpecsItemProperty>(global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectDatasetSplitSpecsItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "event_id", n => { EventId = n.GetStringValue(); } },
                 { "full_funnel_objective", n => { var parsed = n.GetEnumValue<global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectFullFunnelObjective>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFullFunnelObjective = default; _explicitNullProperties?.Remove("full_funnel_objective"); AdditionalData["full_funnel_objective"] = unknown; } else { FullFunnelObjective = parsed; AdditionalData.Remove("full_funnel_objective"); } } },
                 { "fundraiser_campaign_id", n => { FundraiserCampaignId = n.GetStringValue(); } },
@@ -712,6 +725,7 @@ namespace Soenneker.Instagram.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectCustomEventType>("custom_event_type", CustomEventType);
             writer.WriteStringValue("dataset_split_id", DatasetSplitId);
             writer.WriteCollectionOfPrimitiveValues<string>("dataset_split_ids", DatasetSplitIds);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectDatasetSplitSpecsItemProperty>("dataset_split_specs", DatasetSplitSpecs);
             writer.WriteStringValue("event_id", EventId);
             writer.WriteEnumValue<global::Soenneker.Instagram.OpenApiClient.Models.AdPromotedObjectFullFunnelObjective>("full_funnel_objective", FullFunnelObjective);
             writer.WriteStringValue("fundraiser_campaign_id", FundraiserCampaignId);

@@ -13255,7 +13255,7 @@
             "method": "post",
             "endpoint": "business_messaging_feature_status",
             "basePath": null,
-            "returnType": "IGUser",
+            "returnType": "Object",
             "parameters": [
               {
                 "name": "features",
@@ -13273,7 +13273,7 @@
                 "schema": {
                   "type": "object",
                   "additionalProperties": true,
-                  "x-meta-return-type": "IGUser",
+                  "x-meta-return-type": "Object",
                   "properties": {
                     "id": {
                       "type": "string"
@@ -24114,6 +24114,7 @@
           "ATLAS_VIDEO",
           "AUDIO_BROADCAST",
           "AUDIO_COMMENT",
+          "BRAND_PITCH_SUBMISSION",
           "BROADCAST",
           "CANVAS",
           "CMS_MEDIA_MANAGER",
@@ -24529,6 +24530,7 @@
           "ATLAS_VIDEO",
           "AUDIO_BROADCAST",
           "AUDIO_COMMENT",
+          "BRAND_PITCH_SUBMISSION",
           "BROADCAST",
           "CANVAS",
           "CMS_MEDIA_MANAGER",
@@ -24846,6 +24848,7 @@
           "ATLAS_VIDEO",
           "AUDIO_BROADCAST",
           "AUDIO_COMMENT",
+          "BRAND_PITCH_SUBMISSION",
           "BROADCAST",
           "CANVAS",
           "CMS_MEDIA_MANAGER",
@@ -25097,7 +25100,6 @@
       },
       "iggraphusersubscribed_apps_subscribed_fields_enum_param": {
         "enum": [
-          "agent_messages",
           "comment_poll_response",
           "comments",
           "creator_marketplace_invited_creator_onboarding",
@@ -25187,6 +25189,8 @@
       },
       "mediainsights_metric_enum_param": {
         "enum": [
+          "combined_follows",
+          "combined_views",
           "comments",
           "crossposted_views",
           "facebook_views",
@@ -25431,8 +25435,6 @@
       "pagesubscribed_apps_subscribed_fields_enum_param": {
         "enum": [
           "affiliation",
-          "agent_messages",
-          "agent_questions",
           "attire",
           "awards",
           "bio",
@@ -25578,6 +25580,7 @@
           "ATLAS_VIDEO",
           "AUDIO_BROADCAST",
           "AUDIO_COMMENT",
+          "BRAND_PITCH_SUBMISSION",
           "BROADCAST",
           "CANVAS",
           "CMS_MEDIA_MANAGER",
@@ -26139,6 +26142,8 @@
       },
       "shadowigmediainsights_metric_enum_param": {
         "enum": [
+          "combined_follows",
+          "combined_views",
           "comments",
           "crossposted_views",
           "facebook_views",
@@ -26788,11 +26793,13 @@
       "shadowiguserinsights_metric_enum_param": {
         "enum": [
           "accounts_engaged",
+          "active_follower_count",
           "comments",
           "content_views",
           "engaged_audience_demographics",
           "follower_count",
           "follower_demographics",
+          "follower_demographics_percentage",
           "follows_and_unfollows",
           "likes",
           "online_followers",
@@ -26813,6 +26820,8 @@
           "threads_reposts",
           "threads_views",
           "total_interactions",
+          "total_views",
+          "viewers",
           "views",
           "website_clicks"
         ],
@@ -27037,11 +27046,13 @@
       "userinsights_metric_enum_param": {
         "enum": [
           "accounts_engaged",
+          "active_follower_count",
           "comments",
           "content_views",
           "engaged_audience_demographics",
           "follower_count",
           "follower_demographics",
+          "follower_demographics_percentage",
           "follows_and_unfollows",
           "likes",
           "online_followers",
@@ -27062,6 +27073,8 @@
           "threads_reposts",
           "threads_views",
           "total_interactions",
+          "total_views",
+          "viewers",
           "views",
           "website_clicks"
         ],
@@ -27113,6 +27126,7 @@
           "ATLAS_VIDEO",
           "AUDIO_BROADCAST",
           "AUDIO_COMMENT",
+          "BRAND_PITCH_SUBMISSION",
           "BROADCAST",
           "CANVAS",
           "CMS_MEDIA_MANAGER",
@@ -28108,6 +28122,9 @@
           "event_id": {
             "type": "string"
           },
+          "instagram_profile_cta_destination": {
+            "type": "string"
+          },
           "ios_url": {
             "type": "string"
           },
@@ -28643,6 +28660,15 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "dataset_split_specs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
             }
           },
           "event_id": {
@@ -30822,6 +30848,15 @@
       "CollaborativeAdsShareSettings": {
         "type": "object",
         "properties": {
+          "additional_utm_params": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
           "agency_business": {
             "$ref": "#/components/schemas/Business"
           },
@@ -36746,6 +36781,9 @@
               "type": "string"
             }
           },
+          "is_previously_messaged": {
+            "type": "boolean"
+          },
           "next_eligible_time": {
             "type": "integer",
             "format": "int64"
@@ -37145,9 +37183,9 @@
   ],
   "x-meta-source": {
     "repository": "https://github.com/facebook/facebook-business-sdk-codegen",
-    "revision": "480aef3753dd113e72274b068b2b3cb396b37dcd",
+    "revision": "bf93cfa9d04569f9031dea236fddc0dc6ee94b1c",
     "profile": "Instagram",
-    "sourceOperationCount": 1552,
+    "sourceOperationCount": 1567,
     "includedOperationCount": 175,
     "supplementalOperationCount": 1,
     "operations": [

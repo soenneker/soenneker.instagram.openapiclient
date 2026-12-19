@@ -5431,6 +5431,8 @@
                       "type": "array",
                       "items": {
                         "enum": [
+                          "combined_follows",
+                          "combined_views",
                           "comments",
                           "crossposted_views",
                           "facebook_views",
@@ -5462,6 +5464,14 @@
                           "name": "ApplicationJsonItem",
                           "modelAsString": false,
                           "values": [
+                            {
+                              "value": "combined_follows",
+                              "name": "CombinedFollows"
+                            },
+                            {
+                              "value": "combined_views",
+                              "name": "CombinedViews"
+                            },
                             {
                               "value": "comments",
                               "name": "Comments"
@@ -5570,6 +5580,8 @@
                       "type": "array",
                       "items": {
                         "enum": [
+                          "combined_follows",
+                          "combined_views",
                           "comments",
                           "crossposted_views",
                           "facebook_views",
@@ -5607,6 +5619,14 @@
                           "name": "ApplicationJsonItem",
                           "modelAsString": false,
                           "values": [
+                            {
+                              "value": "combined_follows",
+                              "name": "CombinedFollows"
+                            },
+                            {
+                              "value": "combined_views",
+                              "name": "CombinedViews"
+                            },
                             {
                               "value": "comments",
                               "name": "Comments"
@@ -5740,11 +5760,13 @@
                       "items": {
                         "enum": [
                           "accounts_engaged",
+                          "active_follower_count",
                           "comments",
                           "content_views",
                           "engaged_audience_demographics",
                           "follower_count",
                           "follower_demographics",
+                          "follower_demographics_percentage",
                           "follows_and_unfollows",
                           "likes",
                           "online_followers",
@@ -5765,6 +5787,8 @@
                           "threads_reposts",
                           "threads_views",
                           "total_interactions",
+                          "total_views",
+                          "viewers",
                           "views",
                           "website_clicks"
                         ],
@@ -5776,6 +5800,10 @@
                             {
                               "value": "accounts_engaged",
                               "name": "AccountsEngaged"
+                            },
+                            {
+                              "value": "active_follower_count",
+                              "name": "ActiveFollowerCount"
                             },
                             {
                               "value": "comments",
@@ -5796,6 +5824,10 @@
                             {
                               "value": "follower_demographics",
                               "name": "FollowerDemographics"
+                            },
+                            {
+                              "value": "follower_demographics_percentage",
+                              "name": "FollowerDemographicsPercentage"
                             },
                             {
                               "value": "follows_and_unfollows",
@@ -5876,6 +5908,14 @@
                             {
                               "value": "total_interactions",
                               "name": "TotalInteractions"
+                            },
+                            {
+                              "value": "total_views",
+                              "name": "TotalViews"
+                            },
+                            {
+                              "value": "viewers",
+                              "name": "Viewers"
                             },
                             {
                               "value": "views",
@@ -5894,11 +5934,13 @@
                       "items": {
                         "enum": [
                           "accounts_engaged",
+                          "active_follower_count",
                           "comments",
                           "content_views",
                           "engaged_audience_demographics",
                           "follower_count",
                           "follower_demographics",
+                          "follower_demographics_percentage",
                           "follows_and_unfollows",
                           "likes",
                           "online_followers",
@@ -5919,6 +5961,8 @@
                           "threads_reposts",
                           "threads_views",
                           "total_interactions",
+                          "total_views",
+                          "viewers",
                           "views",
                           "website_clicks"
                         ],
@@ -5930,6 +5974,10 @@
                             {
                               "value": "accounts_engaged",
                               "name": "AccountsEngaged"
+                            },
+                            {
+                              "value": "active_follower_count",
+                              "name": "ActiveFollowerCount"
                             },
                             {
                               "value": "comments",
@@ -5950,6 +5998,10 @@
                             {
                               "value": "follower_demographics",
                               "name": "FollowerDemographics"
+                            },
+                            {
+                              "value": "follower_demographics_percentage",
+                              "name": "FollowerDemographicsPercentage"
                             },
                             {
                               "value": "follows_and_unfollows",
@@ -6030,6 +6082,14 @@
                             {
                               "value": "total_interactions",
                               "name": "TotalInteractions"
+                            },
+                            {
+                              "value": "total_views",
+                              "name": "TotalViews"
+                            },
+                            {
+                              "value": "viewers",
+                              "name": "Viewers"
                             },
                             {
                               "value": "views",
@@ -7906,7 +7966,7 @@
             "method": "post",
             "endpoint": "business_messaging_feature_status",
             "basePath": null,
-            "returnType": "IGUser",
+            "returnType": "Object",
             "parameters": [
               {
                 "name": "features",
@@ -18370,6 +18430,7 @@
           "ATLAS_VIDEO",
           "AUDIO_BROADCAST",
           "AUDIO_COMMENT",
+          "BRAND_PITCH_SUBMISSION",
           "BROADCAST",
           "CANVAS",
           "CMS_MEDIA_MANAGER",
@@ -18570,6 +18631,10 @@
             {
               "value": "AUDIO_COMMENT",
               "name": "AudioComment"
+            },
+            {
+              "value": "BRAND_PITCH_SUBMISSION",
+              "name": "BrandPitchSubmission"
             },
             {
               "value": "BROADCAST",
@@ -26842,6 +26907,9 @@
           "event_id": {
             "type": "string"
           },
+          "instagram_profile_cta_destination": {
+            "type": "string"
+          },
           "ios_url": {
             "type": "string"
           },
@@ -27367,6 +27435,12 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "dataset_split_specs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdPromotedObjectDatasetSplitSpecsItemProperty"
             }
           },
           "event_id": {
@@ -29417,6 +29491,12 @@
       "CollaborativeAdsShareSettings": {
         "type": "object",
         "properties": {
+          "additional_utm_params": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollaborativeAdsShareSettingsAdditionalUtmParamsItemProperty"
+            }
+          },
           "agency_business": {
             "$ref": "#/components/schemas/Business"
           },
@@ -35016,6 +35096,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "is_previously_messaged": {
+            "type": "boolean"
           },
           "next_eligible_time": {
             "type": "integer",
@@ -40802,7 +40885,7 @@
             "type": "boolean"
           }
         },
-        "x-meta-return-type": "IGUser"
+        "x-meta-return-type": "Object"
       },
       "PostIdBusinessMessagingFeatureStatusDefaultResponse": {
         "type": "object",
@@ -44195,6 +44278,12 @@
       "AdCustomizationRuleSpecCustomizationSpecProperty": {
         "type": "object"
       },
+      "AdPromotedObjectDatasetSplitSpecsItemProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
       "AdPromotedObjectOmnichannelObjectProperty": {
         "type": "object"
       },
@@ -44449,6 +44538,12 @@
       },
       "CatalogSubVerticalListWatchesProperty": {
         "type": "object"
+      },
+      "CollaborativeAdsShareSettingsAdditionalUtmParamsItemProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
       },
       "CommentAttachmentProperty": {
         "type": "object"
@@ -46420,9 +46515,9 @@
   ],
   "x-meta-source": {
     "repository": "https://github.com/facebook/facebook-business-sdk-codegen",
-    "revision": "480aef3753dd113e72274b068b2b3cb396b37dcd",
+    "revision": "bf93cfa9d04569f9031dea236fddc0dc6ee94b1c",
     "profile": "Instagram",
-    "sourceOperationCount": 1552,
+    "sourceOperationCount": 1567,
     "includedOperationCount": 175,
     "supplementalOperationCount": 1,
     "operations": [
@@ -47320,6 +47415,7 @@
         "ATLAS_VIDEO",
         "AUDIO_BROADCAST",
         "AUDIO_COMMENT",
+        "BRAND_PITCH_SUBMISSION",
         "BROADCAST",
         "CANVAS",
         "CMS_MEDIA_MANAGER",
@@ -47520,6 +47616,10 @@
           {
             "value": "AUDIO_COMMENT",
             "name": "AudioComment"
+          },
+          {
+            "value": "BRAND_PITCH_SUBMISSION",
+            "name": "BrandPitchSubmission"
           },
           {
             "value": "BROADCAST",
@@ -48342,6 +48442,7 @@
         "ATLAS_VIDEO",
         "AUDIO_BROADCAST",
         "AUDIO_COMMENT",
+        "BRAND_PITCH_SUBMISSION",
         "BROADCAST",
         "CANVAS",
         "CMS_MEDIA_MANAGER",
@@ -48542,6 +48643,10 @@
           {
             "value": "AUDIO_COMMENT",
             "name": "AudioComment"
+          },
+          {
+            "value": "BRAND_PITCH_SUBMISSION",
+            "name": "BrandPitchSubmission"
           },
           {
             "value": "BROADCAST",
@@ -49499,7 +49604,6 @@
     },
     "IggraphusersubscribedAppsSubscribedFieldsEnumParam": {
       "enum": [
-        "agent_messages",
         "comment_poll_response",
         "comments",
         "creator_marketplace_invited_creator_onboarding",
@@ -49528,10 +49632,6 @@
         "name": "IggraphusersubscribedAppsSubscribedFieldsEnumParam",
         "modelAsString": false,
         "values": [
-          {
-            "value": "agent_messages",
-            "name": "AgentMessages"
-          },
           {
             "value": "comment_poll_response",
             "name": "CommentPollResponse"
@@ -49682,6 +49782,8 @@
     },
     "MediainsightsMetricEnumParam": {
       "enum": [
+        "combined_follows",
+        "combined_views",
         "comments",
         "crossposted_views",
         "facebook_views",
@@ -49719,6 +49821,14 @@
         "name": "MediainsightsMetricEnumParam",
         "modelAsString": false,
         "values": [
+          {
+            "value": "combined_follows",
+            "name": "CombinedFollows"
+          },
+          {
+            "value": "combined_views",
+            "name": "CombinedViews"
+          },
           {
             "value": "comments",
             "name": "Comments"
@@ -50019,8 +50129,6 @@
     "PagesubscribedAppsSubscribedFieldsEnumParam": {
       "enum": [
         "affiliation",
-        "agent_messages",
-        "agent_questions",
         "attire",
         "awards",
         "bio",
@@ -50133,14 +50241,6 @@
           {
             "value": "affiliation",
             "name": "Affiliation"
-          },
-          {
-            "value": "agent_messages",
-            "name": "AgentMessages"
-          },
-          {
-            "value": "agent_questions",
-            "name": "AgentQuestions"
           },
           {
             "value": "attire",
@@ -50573,6 +50673,7 @@
         "ATLAS_VIDEO",
         "AUDIO_BROADCAST",
         "AUDIO_COMMENT",
+        "BRAND_PITCH_SUBMISSION",
         "BROADCAST",
         "CANVAS",
         "CMS_MEDIA_MANAGER",
@@ -50773,6 +50874,10 @@
           {
             "value": "AUDIO_COMMENT",
             "name": "AudioComment"
+          },
+          {
+            "value": "BRAND_PITCH_SUBMISSION",
+            "name": "BrandPitchSubmission"
           },
           {
             "value": "BROADCAST",
@@ -51612,6 +51717,8 @@
     },
     "ShadowigmediainsightsMetricEnumParam": {
       "enum": [
+        "combined_follows",
+        "combined_views",
         "comments",
         "crossposted_views",
         "facebook_views",
@@ -51643,6 +51750,14 @@
         "name": "ShadowigmediainsightsMetricEnumParam",
         "modelAsString": false,
         "values": [
+          {
+            "value": "combined_follows",
+            "name": "CombinedFollows"
+          },
+          {
+            "value": "combined_views",
+            "name": "CombinedViews"
+          },
           {
             "value": "comments",
             "name": "Comments"
@@ -51816,11 +51931,13 @@
     "ShadowiguserinsightsMetricEnumParam": {
       "enum": [
         "accounts_engaged",
+        "active_follower_count",
         "comments",
         "content_views",
         "engaged_audience_demographics",
         "follower_count",
         "follower_demographics",
+        "follower_demographics_percentage",
         "follows_and_unfollows",
         "likes",
         "online_followers",
@@ -51841,6 +51958,8 @@
         "threads_reposts",
         "threads_views",
         "total_interactions",
+        "total_views",
+        "viewers",
         "views",
         "website_clicks"
       ],
@@ -51852,6 +51971,10 @@
           {
             "value": "accounts_engaged",
             "name": "AccountsEngaged"
+          },
+          {
+            "value": "active_follower_count",
+            "name": "ActiveFollowerCount"
           },
           {
             "value": "comments",
@@ -51872,6 +51995,10 @@
           {
             "value": "follower_demographics",
             "name": "FollowerDemographics"
+          },
+          {
+            "value": "follower_demographics_percentage",
+            "name": "FollowerDemographicsPercentage"
           },
           {
             "value": "follows_and_unfollows",
@@ -51952,6 +52079,14 @@
           {
             "value": "total_interactions",
             "name": "TotalInteractions"
+          },
+          {
+            "value": "total_views",
+            "name": "TotalViews"
+          },
+          {
+            "value": "viewers",
+            "name": "Viewers"
           },
           {
             "value": "views",
@@ -52413,11 +52548,13 @@
     "UserinsightsMetricEnumParam": {
       "enum": [
         "accounts_engaged",
+        "active_follower_count",
         "comments",
         "content_views",
         "engaged_audience_demographics",
         "follower_count",
         "follower_demographics",
+        "follower_demographics_percentage",
         "follows_and_unfollows",
         "likes",
         "online_followers",
@@ -52438,6 +52575,8 @@
         "threads_reposts",
         "threads_views",
         "total_interactions",
+        "total_views",
+        "viewers",
         "views",
         "website_clicks"
       ],
@@ -52449,6 +52588,10 @@
           {
             "value": "accounts_engaged",
             "name": "AccountsEngaged"
+          },
+          {
+            "value": "active_follower_count",
+            "name": "ActiveFollowerCount"
           },
           {
             "value": "comments",
@@ -52469,6 +52612,10 @@
           {
             "value": "follower_demographics",
             "name": "FollowerDemographics"
+          },
+          {
+            "value": "follower_demographics_percentage",
+            "name": "FollowerDemographicsPercentage"
           },
           {
             "value": "follows_and_unfollows",
@@ -52549,6 +52696,14 @@
           {
             "value": "total_interactions",
             "name": "TotalInteractions"
+          },
+          {
+            "value": "total_views",
+            "name": "TotalViews"
+          },
+          {
+            "value": "viewers",
+            "name": "Viewers"
           },
           {
             "value": "views",
@@ -52685,6 +52840,7 @@
         "ATLAS_VIDEO",
         "AUDIO_BROADCAST",
         "AUDIO_COMMENT",
+        "BRAND_PITCH_SUBMISSION",
         "BROADCAST",
         "CANVAS",
         "CMS_MEDIA_MANAGER",
@@ -52885,6 +53041,10 @@
           {
             "value": "AUDIO_COMMENT",
             "name": "AudioComment"
+          },
+          {
+            "value": "BRAND_PITCH_SUBMISSION",
+            "name": "BrandPitchSubmission"
           },
           {
             "value": "BROADCAST",
@@ -54032,6 +54192,12 @@
     "AdCustomizationRuleSpecCustomizationSpec": {
       "type": "object"
     },
+    "AdPromotedObjectDatasetSplitSpecsItem": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
     "AdPromotedObjectOmnichannelObject": {
       "type": "object"
     },
@@ -54286,6 +54452,12 @@
     },
     "CatalogSubVerticalListWatches": {
       "type": "object"
+    },
+    "CollaborativeAdsShareSettingsAdditionalUtmParamsItem": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
     },
     "CommentAttachment": {
       "type": "object"

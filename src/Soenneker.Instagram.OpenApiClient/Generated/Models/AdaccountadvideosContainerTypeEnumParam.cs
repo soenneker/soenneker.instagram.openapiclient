@@ -64,6 +64,10 @@ namespace Soenneker.Instagram.OpenApiClient.Models
         #pragma warning disable CS1591
         AudioComment,
         #pragma warning restore CS1591
+        [EnumMember(Value = "BRAND_PITCH_SUBMISSION")]
+        #pragma warning disable CS1591
+        BrandPitchSubmission,
+        #pragma warning restore CS1591
         [EnumMember(Value = "BROADCAST")]
         #pragma warning disable CS1591
         Broadcast,
