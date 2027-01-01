@@ -1,6 +1,6 @@
 {
   "descriptionHash": "92DC20EA83439295E44B876540C3FD5671664C8DDE0CA58DF932918848A67034FE83BDF91AEDF8DE701D5890E65916306BA1E3822D9820585DCDEBC9EF229019",
-  "descriptionLocation": "../../../temp_6c147e3e07bc4bcea0b0ed3320c91918/openapi.fixed.json",
+  "descriptionLocation": "../../../temp_e90fc99a51204f91a5c8cbcedc92754b/openapi.fixed.json",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.40.0",
   "clientClassName": "InstagramOpenApiClient",
